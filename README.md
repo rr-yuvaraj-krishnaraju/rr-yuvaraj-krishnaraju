@@ -30,7 +30,36 @@ Counted from GitHub and git history across the `rewards-enrich` org, June 2024 t
 | Pull requests merged | **258** across 6 repos |
 | Pull requests reviewed for other engineers | **90+** across 9 repos |
 | Repositories contributed to | **11** |
+| Jira tickets delivered (DAIP) | **365** closed, including 66 bugs |
 | Active months | **30+** (June 2024 to December 2026) |
+
+---
+
+## Key achievements
+
+**1. Built the Enrich Data Portal into the platform's front door.**
+Grew the portal from my first commits in mid-2024 to release v2.22 in November 2026 (v2.2 shipped in April 2025). It now serves 339 registered users in production, with 9 administrators. Teams configure, release and monitor workflows across Snowflake, Kafka, PostgreSQL and AWS through it.
+
+**2. Designed and delivered the Journey System from zero.**
+Four services (`rr-journey-management`, `rr-journey-query`, `rr-journey-delete`, `rr-journey-common`) implementing CQRS on Java 25 and Spring Boot 4. The write side is designed for 19M writes a day using DynamoDB single-table design and a Kafka outbox. The delete service gives the platform a GDPR erasure path integrated with the Rakuten privacy center.
+
+**3. Brought AI into the data platform, not just the dev workflow.**
+Shipped Altimate AI query optimization: a 10-day Snowflake credit cost trend per workflow and an "Analyze SQL" flow that returns an optimized query with a diff view. Reports persist to S3. The backend is in production. Also delivered AI metrics tracking and a dashboard (DAIP-9260) so adoption is measured.
+
+**4. Replaced ad hoc reporting with a governed Reporting Hub.**
+Reporting Hub, Metric Catalog with an approval workflow, Merchant Analytics and the KPI tree. Metric definitions go through GitHub-backed review, with stakeholder approval and an audit trail, so business metrics have an owner and a history.
+
+**5. Made access control a platform capability.**
+Consolidated separate admin mechanisms into one Access Control model with group admins, resource-level grants and a migration path across DEV, QA, preview and production.
+
+**6. Raised the quality bar and held it.**
+Led the unit test and workflow-management coverage campaigns on the portal in 2025, then adopted a standing rule of full test coverage and zero Sonar issues on every change. The backend enforces an 85% coverage floor in CI.
+
+**7. Reduced friction for platform users.**
+Direct access to Flow from an Okta tile (DAIP-10290), a team overview landing page (DAIP-10272), and an environment toggle with a promote-to-production workflow for Journey Types and Query Definitions (DAIP-8698).
+
+**8. Scaled the team, not just the output.**
+Lead a team of 9 inside a 31-engineer tribe, with 90+ pull request reviews for other engineers across 9 repos. Closed the LEAP Development Activities epic (DAIP-3501) for the Data Platform.
 
 ---
 
